@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import sys
 
 import config
 from llm import _client
@@ -158,6 +159,12 @@ class AgentInterview:
 
 
 def main():
+    # Windows 控制台中文乱码修复：强制 stdout/stderr 按 UTF-8 输出
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     parser = argparse.ArgumentParser()
     parser.add_argument("--track", default="java_backend", choices=["java_backend", "ai_product"])
     args = parser.parse_args()
